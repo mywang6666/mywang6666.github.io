@@ -10,21 +10,24 @@
 ############################
 
 # Name of website
-title: My won website
+title: Mingyuan Wang
+description: Research and engineering notes on AI systems, GPU architecture and hardware.
 
 # Your name to show in the footer
-author: Some Person
+author: Mingyuan Wang
 
 ###############################################
 # --- List of links in the navigation bar --- #
 ###############################################
 
 navbar-links:
-  About Me: "aboutme"
-  Resources:
-    - Beautiful Jekyll: "https://beautifuljekyll.com"
-    - Learn markdown: "https://www.markdowntutorial.com/"
-  Author's home: "https://deanattali.com"
+  Home: "/"
+  Blog: "/blog/"
+
+# These two example posts ship with the original theme. Keep their permalinks.
+example_posts:
+  - /2020-02-28-sample-markdown/
+  - /2020-02-26-flake-it-till-you-make-it/
 
 ################
 # --- Logo --- #
@@ -50,14 +53,9 @@ round-avatar: true
 # You can change the order that they show up on the page by changing the order here.
 # Uncomment the links you want to show and add your information to each one.
 social-network-links:
-  email: "someone@example.com"
-  rss: true  # remove this line if you don't want to show an RSS link at the bottom
-  facebook: deanattali
-  github: daattali
-  twitter: daattali
-  patreon: DeanAttali
-  youtube: "@daattali"
-  whatsapp: 15551212
+  email: "s-wmy24@bjzgca.edu.cn"
+  github: mywang6666
+  rss: true
 #  medium: yourname
 #  reddit: yourname or r/yoursubreddit
 #  linkedin: daattali
@@ -86,7 +84,7 @@ social-network-links:
 
 # If you want your website to generate an RSS feed, provide a description
 # The URL for the feed will be https://<your_website>/feed.xml
-rss-description: This website is a virtual proof that I'm awesome
+rss-description: Notes on CUDA, AI systems and GPU architecture by Mingyuan Wang.
 
 ###########################
 # --- General options --- #
@@ -102,7 +100,7 @@ share-links-active:
 
 # How to display the link to your website in the footer
 # Remove this if you don't want a link in the footer
-url-pretty: "MyWebsite.com"
+url-pretty: "mywang6666.github.io"
 
 # Add the website title to the title of every page
 title-on-all-pages: true
@@ -264,7 +262,7 @@ timezone: "America/Toronto"
 markdown: kramdown
 highlighter: rouge
 permalink: /:year-:month-:day-:title/
-paginate: 5
+# The blog archive at /blog/ lists posts directly.
 
 kramdown:
   input: GFM
@@ -297,9 +295,7 @@ exclude:
   - docs/
 
 plugins:
-  - jekyll-paginate
   - jekyll-sitemap
 
 # Beautiful Jekyll / Dean Attali
 # 2fc73a3a967e97599c9763d05e564189
-

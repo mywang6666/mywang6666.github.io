@@ -1,0 +1,45 @@
+---
+layout: mw
+permalink: /blog/
+title: Blog
+title_zh: 博客 · Mingyuan Wang
+description: Notes on AI systems, CUDA and GPU architecture by Mingyuan Wang.
+---
+<section class="archive">
+  <div class="archive-top">
+    <h1><span lang="en">Blog</span><span lang="zh">博客</span></h1>
+    <div class="archive-links">
+      <a class="text-link" href="/tags/"><span lang="en">Tags</span><span lang="zh">标签</span> →</a>
+      <a class="text-link rss" href="/feed.xml"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/><circle fill="currentColor" cx="5.5" cy="18.5" r="1.5"/></svg>RSS</a>
+    </div>
+  </div>
+  <p class="archive-lead"><span lang="en">Notes on AI systems, GPU architecture and hardware.</span><span lang="zh">关于人工智能系统、GPU 架构和硬件设计的技术笔记。</span></p>
+  {% for post in site.posts %}
+    {% unless site.example_posts contains post.url %}
+    <article class="entry">
+      <div class="stamp">
+        <time class="date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+        {% if post.tags contains 'CUDA' %}<div class="matrix" aria-hidden="true"><i></i></div>{% endif %}
+      </div>
+      <div>
+        <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}&nbsp;<span class="arrow" aria-hidden="true">↗</span></a></h2>
+        {% if post.url == '/2025-10-24-Nvidia_runtime_driver/' %}
+          <p lang="en">A CUDA kernel adds one to each element of an array. What does the compiler produce, and how do the runtime and driver get that work onto the GPU?</p>
+          <p lang="zh">从一个给数组元素加 1 的核函数出发，看看编译器生成了什么，以及运行时和驱动程序如何把计算任务交给 GPU。</p>
+        {% else %}
+          <p>{{ post.description | default: post.excerpt | strip_html | normalize_whitespace | truncatewords: 34 | escape }}</p>
+        {% endif %}
+        <div class="topics">{% for tag in post.tags %}<a href="/tags/#{{ tag | uri_escape }}">{{ tag | escape }}</a>{% endfor %}</div>
+      </div>
+    </article>
+    {% endunless %}
+  {% endfor %}
+  <details class="examples">
+    <summary><span lang="en">Original template examples</span><span lang="zh">原博客模板示例</span></summary>
+    {% for post in site.posts %}
+      {% if site.example_posts contains post.url %}
+        <a class="item" href="{{ post.url | relative_url }}"><span>{{ post.title | escape }}</span><span class="date">{{ post.date | date: '%Y.%m.%d' }}</span></a>
+      {% endif %}
+    {% endfor %}
+  </details>
+</section>

@@ -1,5 +1,6 @@
 ---
-layout: page
+layout: redirect-home
+sitemap: false
 title: About Me
 permalink: /aboutme/
 ---
@@ -71,5 +72,4 @@ On this site, I share my research journey, technical reflections, side projects,
 I’m always happy to chat about tech, collaborate on projects, or grab a virtual coffee!  
 
 📧 [s-wmy24@bjzgca.edu.cn](mailto:your.email@example.com)  
-🐙 [github.com/mywang6666](https://github.com/mywang6666)  
-
+🐙 [github.com/mywang6666](https://github.com/mywang6666)
